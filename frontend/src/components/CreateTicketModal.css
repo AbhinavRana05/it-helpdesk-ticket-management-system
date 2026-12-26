@@ -1,0 +1,168 @@
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(41, 67, 74, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.ticket-modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px solid #B0E0E6;
+    border-radius: 16px;
+    padding: 27px;
+    box-shadow: 0 15px 45px rgba(41, 67, 74, 0.16);
+}
+
+.modal-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.modal-heading h2 {
+    color: #29434A;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.modal-heading p {
+    color: #567078;
+    font-size: 13px;
+}
+
+.modal-close {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: #E6E6FA;
+    color: #29434A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #B0E0E6;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 19px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #29434A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #B0E0E6;
+    border-radius: 8px;
+    outline: none;
+    background: #EFF9FA;
+    color: #29434A;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #FFB38A;
+    background: #FFFFFF;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #789096;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-error {
+    padding: 11px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #FFB38A;
+    color: #29434A;
+    font-size: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.cancel-btn,
+.submit-ticket-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #E6E6FA;
+    color: #29434A;
+}
+
+.cancel-btn:hover {
+    background: #B0E0E6;
+}
+
+.submit-ticket-btn {
+    background: #FFB38A;
+    color: #29434A;
+}
+
+.submit-ticket-btn:hover {
+    background: #F6A77D;
+}
+
+.submit-ticket-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 550px) {
+    .ticket-modal {
+        padding: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

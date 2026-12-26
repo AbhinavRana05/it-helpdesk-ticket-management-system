@@ -1,0 +1,119 @@
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #FFFFFF;
+    border-right: 1px solid #B0E0E6;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 45px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #29434A;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #B0E0E6;
+    color: #29434A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-heading {
+    font-size: 11px;
+    font-weight: 700;
+    color: #567078;
+    letter-spacing: 1px;
+    padding-left: 12px;
+    margin-bottom: 13px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #567078;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    background: #EFF9FA;
+    color: #29434A;
+}
+
+.nav-item.active {
+    background: #E6E6FA;
+    color: #29434A;
+    font-weight: 600;
+    border-left: 3px solid #FFB38A;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 18px 5px 0;
+    margin-top: 15px;
+    border-top: 1px solid #B0E0E6;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #E6E6FA;
+    color: #29434A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #29434A;
+}
+
+.profile-role {
+    font-size: 11px;
+    color: #567078;
+    margin-top: 3px;
+}

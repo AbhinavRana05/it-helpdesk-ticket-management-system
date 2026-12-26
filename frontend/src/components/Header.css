@@ -1,0 +1,98 @@
+
+.header {
+    height: 76px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #B0E0E6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    gap: 20px;
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 360px;
+    padding: 11px 14px;
+    border: 1px solid #B0E0E6;
+    border-radius: 9px;
+    color: #567078;
+    background: #EFF9FA;
+}
+
+.header-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #29434A;
+}
+
+.header-search input::placeholder {
+    color: #567078;
+}
+
+.search-shortcut {
+    font-size: 10px;
+    color: #567078;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.create-ticket-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #FFB38A;
+    color: #29434A;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.create-ticket-btn:hover {
+    background: #F6A77D;
+}
+
+.notification-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: #29434A;
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 7px;
+    height: 7px;
+    background: #FFB38A;
+    border-radius: 50%;
+}
+
+.header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #E6E6FA;
+    color: #29434A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}

@@ -1,0 +1,40 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #EFF9FA;
+  color: #29434A;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: #EFF9FA;
+}
+
+.page-content {
+  padding: 32px;
+}
+
+.page-placeholder h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #29434A;
+}
+
+.page-placeholder p {
+  color: #567078;
+  font-size: 14px;
+}
