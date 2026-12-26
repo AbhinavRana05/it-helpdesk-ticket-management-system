@@ -263,6 +263,26 @@ Hibernate is configured to update the database schema automatically.
 
 ## Application UI
 
+
+
+## Application Screenshots
+
+### 1. Dashboard
+![Dashboard](docs/screenshots/Dashboard.png)
+
+### 2. Tickets Management
+![Tickets Management](docs/screenshots/Tickets.png)
+
+### 3. Agent Management
+![Agent Management](docs/screenshots/Agents.png)
+
+### 4. Reports & Analytics
+![Reports & Analytics](docs/screenshots/Reports.png)
+
+### 5. Settings
+![Settings](docs/screenshots/Settings.png)
+
+
 The frontend uses a consistent color palette:
 
 - Powder Blue
