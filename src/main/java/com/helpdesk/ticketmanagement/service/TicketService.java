@@ -20,7 +20,7 @@ import com.helpdesk.ticketmanagement.dto.DashboardStats;
 import com.helpdesk.ticketmanagement.dto.PriorityTicketStats;
 import com.helpdesk.ticketmanagement.dto.DepartmentTicketStats;
 import com.helpdesk.ticketmanagement.service.TicketHistoryService;
-import org.springframework.scheduling.annotation.Scheduled;
+
 
 
 @Service
@@ -212,7 +212,7 @@ public class TicketService {
         return ticketRepository.findByStatusAndDeletedFalse(status);
     }
 
-    @Scheduled(fixedRate = 60000)
+    
     public void refreshSlaStatuses() {
 
         List<Ticket> tickets = ticketRepository.findByDeletedFalse();
