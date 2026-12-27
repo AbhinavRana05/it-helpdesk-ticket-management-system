@@ -1,26 +1,34 @@
+
 package com.helpdesk.ticketmanagement.controller;
 
 import com.helpdesk.ticketmanagement.entity.Ticket;
 import com.helpdesk.ticketmanagement.service.TicketService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
-import java.util.List;
-import org.springframework.http.HttpStatus;
-import com.helpdesk.ticketmanagement.enums.TicketPriority;
-import com.helpdesk.ticketmanagement.enums.TicketStatus;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import com.helpdesk.ticketmanagement.enums.SlaStatus;
+import com.helpdesk.ticketmanagement.entity.TicketHistory;
+import com.helpdesk.ticketmanagement.service.TicketHistoryService;
+
 import com.helpdesk.ticketmanagement.dto.DashboardStats;
 import com.helpdesk.ticketmanagement.dto.AgentTicketStats;
 import com.helpdesk.ticketmanagement.dto.PriorityTicketStats;
 import com.helpdesk.ticketmanagement.dto.DepartmentTicketStats;
-import com.helpdesk.ticketmanagement.entity.TicketHistory;
-import com.helpdesk.ticketmanagement.service.TicketHistoryService;
 
+import com.helpdesk.ticketmanagement.enums.TicketPriority;
+import com.helpdesk.ticketmanagement.enums.TicketStatus;
+import com.helpdesk.ticketmanagement.enums.SlaStatus;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.parameters.P;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -38,7 +46,8 @@ public class TicketController {
         this.ticketHistoryService = ticketHistoryService;
     }
 
-
+    // Create a new ticket - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Ticket> createTicket(
             @Valid @RequestBody Ticket ticket) {
@@ -50,31 +59,33 @@ public class TicketController {
                 .body(createdTicket);
     }
 
-
+    // Get all tickets - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<Ticket> getAllTickets() {
         return ticketService.getAllTickets();
     }
 
-
-
+    // Get ticket by ID - ADMIN or assigned AGENT
+    @PreAuthorize("hasRole('ADMIN') or @agentAuthorizationService.isAssignedToTicket(#id, authentication.name)")
     @GetMapping("/{id:\\d+}")
-    public Ticket getTicketById(@PathVariable Long id) {
+    public Ticket getTicketById(@P("id") @PathVariable Long id) {
         return ticketService.getTicketById(id);
     }
 
-
-
+    // Delete ticket - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTicket(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteTicket(
+            @PathVariable Long id) {
 
         ticketService.deleteTicket(id);
 
         return ResponseEntity.noContent().build();
     }
 
-
-
+    // Assign ticket to agent - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{ticketId}/assign/{agentId}")
     public ResponseEntity<Ticket> assignTicketToAgent(
             @PathVariable Long ticketId,
@@ -86,6 +97,8 @@ public class TicketController {
         return ResponseEntity.ok(assignedTicket);
     }
 
+    // Update ticket details - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public Ticket updateTicket(
             @PathVariable Long id,
@@ -94,9 +107,11 @@ public class TicketController {
         return ticketService.updateTicket(id, ticket);
     }
 
+    // Update ticket status - ADMIN or assigned AGENT
+    @PreAuthorize("hasRole('ADMIN') or @agentAuthorizationService.isAssignedToTicket(#id, authentication.name)")
     @PutMapping("/{id}/status")
     public ResponseEntity<Ticket> updateTicketStatus(
-            @PathVariable Long id,
+            @P("id") @PathVariable Long id,
             @RequestParam TicketStatus status) {
 
         Ticket updatedTicket =
@@ -105,6 +120,8 @@ public class TicketController {
         return ResponseEntity.ok(updatedTicket);
     }
 
+    // Get tickets by status - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/status/{status}")
     public ResponseEntity<List<Ticket>> getTicketsByStatus(
             @PathVariable TicketStatus status) {
@@ -115,16 +132,19 @@ public class TicketController {
         return ResponseEntity.ok(tickets);
     }
 
+    // Get tickets by agent ID - ADMIN or own agent profile
+    @PreAuthorize("hasRole('ADMIN') or @agentAuthorizationService.isOwnAgentProfile(#agentId, authentication.name)")
     @GetMapping("/agent/{agentId}")
     public ResponseEntity<List<Ticket>> getTicketsByAgentId(
-            @PathVariable Long agentId) {
+            @P("agentId") @PathVariable Long agentId) {
 
         return ResponseEntity.ok(
                 ticketService.getTicketsByAgentId(agentId)
         );
     }
 
-
+    // Get tickets by priority - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/priority/{priority}")
     public ResponseEntity<List<Ticket>> getTicketsByPriority(
             @PathVariable TicketPriority priority) {
@@ -135,6 +155,8 @@ public class TicketController {
         return ResponseEntity.ok(tickets);
     }
 
+    // Search tickets by title - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/search")
     public ResponseEntity<List<Ticket>> searchTicketsByTitle(
             @RequestParam String title) {
@@ -145,6 +167,8 @@ public class TicketController {
         return ResponseEntity.ok(tickets);
     }
 
+    // Filter tickets - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/filter")
     public ResponseEntity<List<Ticket>> filterTickets(
             @RequestParam String title,
@@ -157,6 +181,8 @@ public class TicketController {
         return ResponseEntity.ok(tickets);
     }
 
+    // Get tickets with pagination - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/page")
     public ResponseEntity<Page<Ticket>> getTicketsWithPagination(
             @RequestParam(defaultValue = "0") int page,
@@ -165,12 +191,15 @@ public class TicketController {
             @RequestParam(defaultValue = "desc") String direction) {
 
         if (page < 0) {
-            throw new IllegalArgumentException("Page number cannot be negative");
+            throw new IllegalArgumentException(
+                    "Page number cannot be negative"
+            );
         }
 
         if (size <= 0 || size > 100) {
             throw new IllegalArgumentException(
-                    "Page size must be between 1 and 100");
+                    "Page size must be between 1 and 100"
+            );
         }
 
         // Validate sorting field
@@ -184,7 +213,7 @@ public class TicketController {
             );
         }
 
-// Validate sorting direction
+        // Validate sorting direction
         if (!direction.equalsIgnoreCase("asc")
                 && !direction.equalsIgnoreCase("desc")) {
 
@@ -193,7 +222,7 @@ public class TicketController {
             );
         }
 
-// Apply sorting
+        // Apply sorting
         Sort sort = direction.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
@@ -205,21 +234,27 @@ public class TicketController {
         return ResponseEntity.ok(tickets);
     }
 
+    // Get breached tickets - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/sla/breached")
     public ResponseEntity<List<Ticket>> getBreachedTickets() {
 
         return ResponseEntity.ok(ticketService.getBreachedTickets());
     }
 
+    // Get individual ticket SLA status - ADMIN or assigned AGENT
+    @PreAuthorize("hasRole('ADMIN') or @agentAuthorizationService.isAssignedToTicket(#id, authentication.name)")
     @GetMapping("/{id}/sla-status")
     public ResponseEntity<SlaStatus> getSlaStatus(
-            @PathVariable Long id) {
+            @P("id") @PathVariable Long id) {
 
         return ResponseEntity.ok(
                 ticketService.getSlaStatus(id)
         );
     }
 
+    // Get tickets by SLA status - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/sla-status/{slaStatus}")
     public ResponseEntity<List<Ticket>> getTicketsBySlaStatus(
             @PathVariable SlaStatus slaStatus) {
@@ -229,6 +264,8 @@ public class TicketController {
         );
     }
 
+    // Dashboard statistics - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardStats> getDashboardStats() {
 
@@ -237,6 +274,8 @@ public class TicketController {
         );
     }
 
+    // Agent ticket analytics - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/dashboard/agents")
     public ResponseEntity<List<AgentTicketStats>> getAgentTicketStats() {
 
@@ -245,6 +284,8 @@ public class TicketController {
         );
     }
 
+    // Priority analytics - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/dashboard/priorities")
     public ResponseEntity<List<PriorityTicketStats>> getPriorityTicketStats() {
 
@@ -253,6 +294,8 @@ public class TicketController {
         );
     }
 
+    // Department analytics - ADMIN only
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/dashboard/departments")
     public ResponseEntity<List<DepartmentTicketStats>> getDepartmentTicketStats() {
 
@@ -261,9 +304,11 @@ public class TicketController {
         );
     }
 
+    // Get ticket history - ADMIN or assigned AGENT
+    @PreAuthorize("hasRole('ADMIN') or @agentAuthorizationService.isAssignedToTicket(#id, authentication.name)")
     @GetMapping("/{id}/history")
     public ResponseEntity<List<TicketHistory>> getTicketHistory(
-            @PathVariable Long id) {
+            @P("id") @PathVariable Long id) {
 
         return ResponseEntity.ok(
                 ticketHistoryService.getTicketHistory(id)

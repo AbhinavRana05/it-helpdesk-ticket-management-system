@@ -57,4 +57,9 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
     Optional<Ticket> findByIdAndDeletedFalse(Long id);
 
+    boolean existsByIdAndAgent_EmailIgnoreCaseAndDeletedFalse(
+            Long id,
+            String email
+    );
+
 }
