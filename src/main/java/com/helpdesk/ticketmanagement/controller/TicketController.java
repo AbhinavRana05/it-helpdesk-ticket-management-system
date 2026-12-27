@@ -20,11 +20,10 @@ import com.helpdesk.ticketmanagement.dto.PriorityTicketStats;
 import com.helpdesk.ticketmanagement.dto.DepartmentTicketStats;
 import com.helpdesk.ticketmanagement.entity.TicketHistory;
 import com.helpdesk.ticketmanagement.service.TicketHistoryService;
-import org.springframework.web.bind.annotation.CrossOrigin;
+
 
 @RestController
 @RequestMapping("/api/tickets")
-@CrossOrigin(origins = "http://localhost:5173")
 public class TicketController {
 
     private final TicketService ticketService;
