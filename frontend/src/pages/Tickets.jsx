@@ -65,11 +65,30 @@ function Tickets() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const currentUser = JSON.parse(
+        localStorage.getItem("authUser") || "{}"
+    );
+
+    const isAgent = currentUser.role === "AGENT";
+
+
     useEffect(() => {
         const fetchTickets = async () => {
             try {
+                if (isAgent) {
+                    const profileResponse = await api.get("/agents/me");
+
+                    const ticketsResponse = await api.get(
+                        `/agents/${profileResponse.data.id}/tickets`
+                    );
+
+                    setTickets(ticketsResponse.data);
+                    return;
+                }
+
                 const response = await api.get("/tickets");
                 setTickets(response.data);
+
             } catch (err) {
                 console.error("Ticket loading error:", err);
                 setError("Unable to load tickets.");
@@ -79,7 +98,9 @@ function Tickets() {
         };
 
         fetchTickets();
-    }, []);
+
+    }, [isAgent]);
+
 
     const filteredTickets = tickets.filter((ticket) => {
         const searchText = search.toLowerCase();
@@ -111,8 +132,13 @@ function Tickets() {
 
             <div className="tickets-heading">
                 <div>
-                    <h1>Tickets</h1>
-                    <p>View and manage all support tickets.</p>
+                    <h1>{isAgent ? "My Tickets" : "Tickets"}</h1>
+
+                    <p>
+                        {isAgent
+                            ? "View and update tickets assigned to you."
+                            : "View and manage all support tickets."}
+                    </p>
                 </div>
 
                 <div className="ticket-count">
@@ -172,7 +198,7 @@ function Tickets() {
                             <th>Ticket</th>
                             <th>Priority</th>
                             <th>Status</th>
-                            <th>Assigned Agent</th>
+                            {!isAgent && <th>Assigned Agent</th>}
                             <th>SLA Status</th>
                             <th>Actions</th>
 
@@ -215,13 +241,17 @@ function Tickets() {
                                 </td>
 
                                 <td>
-                                    {ticket.agent?.name || "Unassigned"}
+                                    {!isAgent && (
+                                        <td>{ticket.agent?.name || "Unassigned"}</td>
+                                    )}
                                 </td>
 
                                 <td>
                                     {ticket.slaStatus || "Pending"}
                                 </td>
                                 <td>
+                                    {!isAgent && (
+                                        <>
                                     <button
                                         className="edit-ticket-btn"
                                         onClick={() => setEditingTicket(ticket)}
@@ -250,6 +280,8 @@ function Tickets() {
                                         <History size={15} />
                                         History
                                     </button>
+                                        </>
+                                    )}
                                 </td>
 
                             </tr>
@@ -257,8 +289,10 @@ function Tickets() {
 
                         {filteredTickets.length === 0 && (
                             <tr>
-                                <td colSpan="6" className="empty-table">
-                                    No matching tickets found.
+                                <td colSpan={isAgent ? 5 : 6} className="empty-table">
+                                    {isAgent
+                                        ? "No tickets are currently assigned to you."
+                                        : "No matching tickets found."}
                                 </td>
                             </tr>
                         )}

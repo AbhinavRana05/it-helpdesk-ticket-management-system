@@ -96,3 +96,88 @@
     font-size: 12px;
     font-weight: 700;
 }
+
+
+/* Logged-in user profile */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: right;
+}
+
+.header-user-name {
+    margin: 0;
+    color: #29434A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.header-user-role {
+    margin: 0;
+    color: #7A8E99;
+    font-size: 11px;
+}
+
+/* Logout button */
+.header-logout-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #B0E0E6;
+    border-radius: 9px;
+    background: #EFF9FA;
+    color: #567078;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.header-logout-btn:hover {
+    background: #E6E6FA;
+    color: #29434A;
+}
+
+/* Responsive header */
+@media (max-width: 768px) {
+    .header {
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .header-search {
+        width: auto;
+        flex: 1;
+    }
+
+    .header-user-info {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-shortcut {
+        display: none;
+    }
+
+    .create-ticket-btn {
+        padding: 9px;
+        font-size: 0;
+    }
+
+    .create-ticket-btn svg {
+        width: 19px;
+        height: 19px;
+    }
+}

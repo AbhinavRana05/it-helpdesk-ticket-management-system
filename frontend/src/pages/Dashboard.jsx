@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+
 import {
     Ticket,
     Clock,
@@ -23,8 +24,6 @@ import {
     LabelList,
 } from "recharts";
 
-
-
 import api from "../services/api";
 import "./Dashboard.css";
 
@@ -39,13 +38,46 @@ function Dashboard() {
     const [stats, setStats] = useState(null);
     const [tickets, setTickets] = useState([]);
     const [priorityData, setPriorityData] = useState([]);
+    const [agentProfile, setAgentProfile] = useState(null);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const currentUser = (() => {
+        try {
+            return JSON.parse(
+                localStorage.getItem("authUser") || "{}"
+            );
+        } catch {
+            return {};
+        }
+    })();
+
+    const isAgent = currentUser.role === "AGENT";
+
     useEffect(() => {
         const fetchDashboardData = async () => {
             try {
+                if (isAgent) {
+                    const profileResponse = await api.get("/agents/me");
+
+                    setAgentProfile(profileResponse.data);
+
+                    const ticketsResponse = await api.get(
+                        `/agents/${profileResponse.data.id}/tickets`
+                    );
+
+                    setTickets(
+                        [...ticketsResponse.data].sort(
+                            (a, b) =>
+                                new Date(b.createdAt) -
+                                new Date(a.createdAt)
+                        )
+                    );
+
+                    return;
+                }
+
                 const [
                     dashboardResponse,
                     ticketsResponse,
@@ -56,28 +88,45 @@ function Dashboard() {
                     api.get("/tickets/dashboard/priorities"),
                 ]);
 
+                {isAgent && (
+                    <NavLink
+                        to="/tickets"
+                        className={({ isActive }) =>
+                            isActive ? "nav-item active" : "nav-item"
+                        }
+                    >
+                        <Ticket size={19} />
+                        <span>My Tickets</span>
+                    </NavLink>
+                )}
+
                 setStats(dashboardResponse.data);
 
                 setTickets(
                     [...ticketsResponse.data].sort(
                         (a, b) =>
-                            new Date(b.createdAt) - new Date(a.createdAt)
+                            new Date(b.createdAt) -
+                            new Date(a.createdAt)
                     )
                 );
 
                 setPriorityData(priorityResponse.data);
+
             } catch (err) {
                 console.error("Dashboard loading error:", err);
+
                 setError(
                     "Unable to load dashboard data. Check your backend connection."
                 );
+
             } finally {
                 setLoading(false);
             }
         };
 
         fetchDashboardData();
-    }, []);
+
+    }, [isAgent]);
 
     const statCards = stats
         ? [
@@ -145,6 +194,136 @@ function Dashboard() {
         );
     }
 
+    // AGENT DASHBOARD
+    if (isAgent) {
+        const countStatus = (status) =>
+            tickets.filter(
+                (ticket) => ticket.status === status
+            ).length;
+
+        const agentStatCards = [
+            {
+                title: "Assigned Tickets",
+                value: tickets.length,
+                icon: Ticket,
+                color: "blue",
+            },
+            {
+                title: "Open Tickets",
+                value: countStatus("OPEN"),
+                icon: Clock,
+                color: "lavender",
+            },
+            {
+                title: "In Progress",
+                value: countStatus("IN_PROGRESS"),
+                icon: Activity,
+                color: "peach",
+            },
+            {
+                title: "Resolved Tickets",
+                value: countStatus("RESOLVED"),
+                icon: CheckCircle,
+                color: "blue",
+            },
+        ];
+
+        return (
+            <div className="dashboard">
+
+                <div className="dashboard-heading">
+                    <div>
+                        <h1>My Dashboard</h1>
+                        <p>
+                            Welcome back, {agentProfile?.name || currentUser.name}!
+                            Here are your assigned tickets.
+                        </p>
+                    </div>
+                </div>
+
+                <div className="stats-grid">
+                    {agentStatCards.map((card) => {
+                        const Icon = card.icon;
+
+                        return (
+                            <div className="stat-card" key={card.title}>
+                                <div className={`stat-icon ${card.color}`}>
+                                    <Icon size={22} />
+                                </div>
+
+                                <p>{card.title}</p>
+                                <h2>{card.value}</h2>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <div className="dashboard-section">
+
+                    <div className="section-heading">
+                        <h2>My Assigned Tickets</h2>
+                        <p>Tickets assigned to your account</p>
+                    </div>
+
+                    <div className="ticket-table-wrapper">
+                        <table className="ticket-table">
+                            <thead>
+                            <tr>
+                                <th>Ticket</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>SLA Status</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            {tickets.map((ticket) => (
+                                <tr key={ticket.id}>
+                                    <td>
+                                        <div className="ticket-title">
+                                            {ticket.title}
+                                        </div>
+
+                                        <span className="ticket-id">
+                                                #{ticket.id}
+                                            </span>
+                                    </td>
+
+                                    <td>
+                                            <span className={`priority-badge ${ticket.priority?.toLowerCase()}`}>
+                                                {ticket.priority}
+                                            </span>
+                                    </td>
+
+                                    <td>
+                                            <span className={`status-badge ${ticket.status?.toLowerCase()}`}>
+                                                {ticket.status?.replace("_", " ")}
+                                            </span>
+                                    </td>
+
+                                    <td>
+                                        {ticket.slaStatus || "Not available"}
+                                    </td>
+                                </tr>
+                            ))}
+
+                            {tickets.length === 0 && (
+                                <tr>
+                                    <td colSpan="4" className="empty-table">
+                                        No tickets are currently assigned to you.
+                                    </td>
+                                </tr>
+                            )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        );
+    }
+
+    // ADMIN DASHBOARD
     return (
         <div className="dashboard">
 
@@ -192,7 +371,8 @@ function Dashboard() {
                     <div className="chart-container">
                         <ResponsiveContainer width="100%" height={260}>
                             <PieChart>
-                                <Pie label={({ value }) => value}
+                                <Pie
+                                    label={({ value }) => value}
                                     data={statusData}
                                     dataKey="value"
                                     nameKey="name"
@@ -220,12 +400,12 @@ function Dashboard() {
                     <div className="chart-legend">
                         {statusData.map((item, index) => (
                             <div className="legend-item" key={item.name}>
-                <span
-                    className="legend-dot"
-                    style={{
-                        backgroundColor: chartColors[index],
-                    }}
-                />
+                                <span
+                                    className="legend-dot"
+                                    style={{
+                                        backgroundColor: chartColors[index],
+                                    }}
+                                />
                                 {item.name}: {item.value}
                             </div>
                         ))}
@@ -248,14 +428,7 @@ function Dashboard() {
                                     left: -15,
                                     bottom: 5,
                                 }}
-
                             >
-                                <LabelList
-                                    dataKey="totalTickets"
-                                    position="top"
-                                    fill="#29434A"
-                                    fontSize={13}
-                                />
                                 <CartesianGrid
                                     strokeDasharray="3 3"
                                     vertical={false}
@@ -283,6 +456,13 @@ function Dashboard() {
                                     name="Tickets"
                                     radius={[8, 8, 0, 0]}
                                 >
+                                    <LabelList
+                                        dataKey="totalTickets"
+                                        position="top"
+                                        fill="#29434A"
+                                        fontSize={13}
+                                    />
+
                                     {priorityData.map((entry, index) => (
                                         <Cell
                                             key={entry.priority}
@@ -323,25 +503,22 @@ function Dashboard() {
                                     <div className="ticket-title">
                                         {ticket.title}
                                     </div>
+
                                     <span className="ticket-id">
-                      #{ticket.id}
-                    </span>
+                                            #{ticket.id}
+                                        </span>
                                 </td>
 
                                 <td>
-                    <span
-                        className={`priority-badge ${ticket.priority?.toLowerCase()}`}
-                    >
-                      {ticket.priority}
-                    </span>
+                                        <span className={`priority-badge ${ticket.priority?.toLowerCase()}`}>
+                                            {ticket.priority}
+                                        </span>
                                 </td>
 
                                 <td>
-                    <span
-                        className={`status-badge ${ticket.status?.toLowerCase()}`}
-                    >
-                      {ticket.status?.replace("_", " ")}
-                    </span>
+                                        <span className={`status-badge ${ticket.status?.toLowerCase()}`}>
+                                            {ticket.status?.replace("_", " ")}
+                                        </span>
                                 </td>
 
                                 <td>

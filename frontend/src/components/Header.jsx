@@ -1,13 +1,31 @@
 
 import { useState } from "react";
-import { Search, Bell, Plus } from "lucide-react";
+import {
+    Search,
+    Bell,
+    Plus,
+    LogOut,
+} from "lucide-react";
+
 import CreateTicketModal from "./CreateTicketModal";
 import "./Header.css";
 
-function Header() {
+function Header({ user, onLogout }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    const isAdmin = user?.role === "ADMIN";
+
+    const displayName = user?.name || user?.email || "User";
+
+    const initials = displayName
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((word) => word.charAt(0).toUpperCase())
+        .join("");
+
     const handleTicketCreated = () => {
+        setIsModalOpen(false);
         window.location.reload();
     };
 
@@ -26,24 +44,55 @@ function Header() {
                 </div>
 
                 <div className="header-actions">
-                    <button
-                        className="create-ticket-btn"
-                        onClick={() => setIsModalOpen(true)}
-                    >
-                        <Plus size={18} />
-                        New Ticket
-                    </button>
 
-                    <button className="notification-btn">
+                    {isAdmin && (
+                        <button
+                            className="create-ticket-btn"
+                            onClick={() => setIsModalOpen(true)}
+                        >
+                            <Plus size={18} />
+                            New Ticket
+                        </button>
+                    )}
+
+                    <button
+                        className="notification-btn"
+                        aria-label="Notifications"
+                        type="button"
+                    >
                         <Bell size={20} />
                         <span className="notification-dot"></span>
                     </button>
 
-                    <div className="header-avatar">AD</div>
+                    <div className="header-user">
+                        <div className="header-user-info">
+                            <p className="header-user-name">
+                                {displayName}
+                            </p>
+
+                            <p className="header-user-role">
+                                {isAdmin ? "Administrator" : "Agent"}
+                            </p>
+                        </div>
+
+                        <div className="header-avatar">
+                            {initials || "U"}
+                        </div>
+
+                        <button
+                            className="header-logout-btn"
+                            onClick={onLogout}
+                            type="button"
+                            title="Logout"
+                            aria-label="Logout"
+                        >
+                            <LogOut size={19} />
+                        </button>
+                    </div>
                 </div>
             </header>
 
-            {isModalOpen && (
+            {isModalOpen && isAdmin && (
                 <CreateTicketModal
                     onClose={() => setIsModalOpen(false)}
                     onCreated={handleTicketCreated}

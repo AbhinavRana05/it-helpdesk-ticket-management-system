@@ -1,0 +1,151 @@
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(
+            135deg,
+            #eaf4fa,
+            #efecfb,
+            #fff4ee
+    );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(65, 80, 115, 0.10);
+}
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.login-logo-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f1fa;
+    color: #477da5;
+    border-radius: 14px;
+}
+
+.login-logo h1 {
+    font-size: 27px;
+    color: #29434a;
+    margin: 0;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-heading h2 {
+    color: #29434a;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.login-heading p {
+    color: #7a8796;
+    font-size: 14px;
+}
+
+.login-field {
+    margin-bottom: 21px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #42566a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 14px;
+    height: 49px;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    color: #8293a7;
+    background: #fbfcff;
+}
+
+.login-input-wrapper:focus-within {
+    border-color: #8bbbdc;
+    box-shadow: 0 0 0 3px rgba(139, 187, 220, 0.15);
+}
+
+.login-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #29434a;
+    font-size: 14px;
+}
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    color: #8293a7;
+    cursor: pointer;
+}
+
+.login-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: #8bbbdc;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.login-button:hover {
+    background: #6da6cf;
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.login-error {
+    padding: 11px 13px;
+    margin-bottom: 17px;
+    border-radius: 9px;
+    background: #fff0ed;
+    color: #b94e42;
+    font-size: 13px;
+}
+
+.login-footer {
+    margin-top: 27px;
+    text-align: center;
+    color: #98a2b0;
+    font-size: 12px;
+}
