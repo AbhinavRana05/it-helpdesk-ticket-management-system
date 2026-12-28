@@ -11,6 +11,7 @@ import com.helpdesk.ticketmanagement.entity.Ticket;
 import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.parameters.P;
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("/api/agents")
@@ -78,5 +79,15 @@ public class AgentController {
                 agentService.getTicketsByAgentId(agentId);
 
         return ResponseEntity.ok(tickets);
+    }
+
+    // Get currently logged-in agent's profile
+    @PreAuthorize("hasRole('AGENT')")
+    @GetMapping("/me")
+    public Agent getCurrentAgent(Authentication authentication) {
+
+        return agentService.getAgentByEmail(
+                authentication.getName()
+        );
     }
 }

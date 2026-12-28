@@ -74,4 +74,12 @@ public class AgentService {
         return  ticketRepository.findByAgent_IdAndDeletedFalse(agentId);
     }
 
+    public Agent getAgentByEmail(String email) {
+
+        return agentRepository.findByEmailIgnoreCase(email.trim())
+                .orElseThrow(() ->
+                        new IllegalStateException("Agent profile not found")
+                );
+    }
+
 }
