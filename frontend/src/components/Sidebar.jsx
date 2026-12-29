@@ -27,6 +27,8 @@ function Sidebar() {
 
     const isAdmin = currentUser.role === "ADMIN";
 
+    const isAgent = currentUser.role === "AGENT";
+
     const displayName = currentUser.name || currentUser.email || "User";
 
     const initials = displayName
@@ -58,9 +60,24 @@ function Sidebar() {
                             isActive ? "nav-item active" : "nav-item"
                         }
                     >
+
                         <LayoutDashboard size={19} />
                         <span>{isAdmin ? "Dashboard" : "My Dashboard"}</span>
                     </NavLink>
+
+
+                    {isAgent && (
+                        <NavLink
+                            to="/tickets"
+                            className={({ isActive }) =>
+                                isActive ? "nav-item active" : "nav-item"
+                            }
+                        >
+                            <Ticket size={19} />
+                            <span>My Tickets</span>
+                        </NavLink>
+                    )}
+
 
                     {isAdmin && (
                         <>
