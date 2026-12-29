@@ -192,6 +192,7 @@ function Tickets() {
 
                 <div className="ticket-table-wrapper">
 
+
                     <table className="ticket-table">
                         <thead>
                         <tr>
@@ -201,7 +202,6 @@ function Tickets() {
                             {!isAgent && <th>Assigned Agent</th>}
                             <th>SLA Status</th>
                             <th>Actions</th>
-
                         </tr>
                         </thead>
 
@@ -213,21 +213,20 @@ function Tickets() {
                                     <div className="ticket-title">
                                         {ticket.title}
                                     </div>
-
                                     <span className="ticket-id">
-                      #{ticket.id}
+                        #{ticket.id}
                     </span>
                                 </td>
 
                                 <td>
-                    <span className={`priority-badge ${ticket.priority.toLowerCase()}`}>
-                      {ticket.priority}
+                    <span className={`priority-badge ${ticket.priority?.toLowerCase()}`}>
+                        {ticket.priority}
                     </span>
                                 </td>
 
                                 <td>
                                     <select
-                                        className={`ticket-status-select ${ticket.status.toLowerCase()}`}
+                                        className={`ticket-status-select ${ticket.status?.toLowerCase()}`}
                                         value={ticket.status}
                                         onChange={(e) =>
                                             handleStatusChange(ticket, e.target.value)
@@ -240,39 +239,45 @@ function Tickets() {
                                     </select>
                                 </td>
 
-                                <td>
-                                    {!isAgent && (
-                                        <td>{ticket.agent?.name || "Unassigned"}</td>
-                                    )}
-                                </td>
+                                {!isAgent && (
+                                    <td>
+                                        {ticket.agent?.name || "Unassigned"}
+                                    </td>
+                                )}
 
                                 <td>
                                     {ticket.slaStatus || "Pending"}
                                 </td>
+
                                 <td>
                                     {!isAgent && (
                                         <>
-                                    <button
-                                        className="edit-ticket-btn"
-                                        onClick={() => setEditingTicket(ticket)}
-                                    >
-                                        <Pencil size={15} />
-                                        Edit
-                                    </button>
-                                    <button
-                                        className="delete-ticket-btn"
-                                        onClick={() => handleDelete(ticket)}
-                                    >
-                                        <Trash2 size={15} />
-                                        Delete
-                                    </button>
-                                    <button
-                                        className="assign-ticket-btn"
-                                        onClick={() => setAssigningTicket(ticket)}
-                                    >
-                                        <UserPlus size={15} />
-                                        Assign
-                                    </button>
+                                            <button
+                                                className="edit-ticket-btn"
+                                                onClick={() => setEditingTicket(ticket)}
+                                            >
+                                                <Pencil size={15} />
+                                                Edit
+                                            </button>
+
+                                            <button
+                                                className="delete-ticket-btn"
+                                                onClick={() => handleDelete(ticket)}
+                                            >
+                                                <Trash2 size={15} />
+                                                Delete
+                                            </button>
+
+                                            <button
+                                                className="assign-ticket-btn"
+                                                onClick={() => setAssigningTicket(ticket)}
+                                            >
+                                                <UserPlus size={15} />
+                                                Assign
+                                            </button>
+                                        </>
+                                    )}
+
                                     <button
                                         className="history-ticket-btn"
                                         onClick={() => setViewingTicket(ticket)}
@@ -280,8 +285,6 @@ function Tickets() {
                                         <History size={15} />
                                         History
                                     </button>
-                                        </>
-                                    )}
                                 </td>
 
                             </tr>
@@ -289,7 +292,10 @@ function Tickets() {
 
                         {filteredTickets.length === 0 && (
                             <tr>
-                                <td colSpan={isAgent ? 5 : 6} className="empty-table">
+                                <td
+                                    colSpan={isAgent ? 5 : 6}
+                                    className="empty-table"
+                                >
                                     {isAgent
                                         ? "No tickets are currently assigned to you."
                                         : "No matching tickets found."}
@@ -298,6 +304,7 @@ function Tickets() {
                         )}
                         </tbody>
                     </table>
+
 
                 </div>
             </div>
