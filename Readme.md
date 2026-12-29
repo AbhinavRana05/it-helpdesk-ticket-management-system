@@ -1,55 +1,100 @@
 # IT Helpdesk Ticket Management System
 
-A full-stack IT Helpdesk Ticket Management System built using Java, Spring Boot, React and MySQL.
+A full-stack IT Helpdesk Ticket Management System built using **Java, Spring Boot, React and MySQL**.
 
-This application helps IT support teams manage support tickets, assign agents, monitor SLA deadlines, track ticket activities and analyze support operations through an interactive dashboard.
+The application helps IT support teams manage support tickets, assign agents, monitor SLA deadlines, track ticket activities and analyze support operations through an interactive dashboard.
+
+**Live Application:** [Open HelpDesk](https://it-helpdesk-ticket-management-system-d1al-6bdcyjniw.vercel.app/)
+
+**Backend API:** [Railway Backend](https://it-helpdesk-ticket-management-system-production.up.railway.app/)
+
+**GitHub Repository:** [it-helpdesk-ticket-management-system](https://github.com/AbhinavRana05/it-helpdesk-ticket-management-system)
+
+---
 
 ## Features
 
-### Dashboard
-- Real-time ticket statistics
-- Ticket status overview
-- Priority distribution chart
-- Resolution percentage
-- Recent tickets overview
+### 1. Dashboard & Analytics
+- Real-time ticket statistics.
+- Ticket status overview.
+- Priority distribution charts.
+- Resolution percentage.
+- Recent ticket overview.
+- Separate dashboards for ADMIN and AGENT users.
+- Personal assigned-ticket statistics for agents.
 
-### Ticket Management
-- Create new support tickets
-- View all active tickets
-- Search tickets by title, description or ID
-- Filter tickets by status and priority
-- Edit ticket information
-- Soft delete tickets
-- Assign tickets to support agents
-- Update ticket status directly
-- View complete ticket activity history
+### 2. Ticket Management
+- Create new support tickets.
+- View all active tickets.
+- Search tickets by title, description or ID.
+- Filter tickets by status and priority.
+- Edit ticket information.
+- Soft delete tickets.
+- Assign tickets to support agents.
+- Update ticket status.
+- View complete ticket activity history.
+- Pagination and sorting.
 
-### Agent Management
-- Create support agents
-- View registered agents
-- Edit agent information
-- Delete agents
-- Track assigned ticket counts
-- View tickets assigned to individual agents
+### 3. Agent Management
+- Create support agents.
+- View registered agents.
+- Edit agent information.
+- Delete agents.
+- Track assigned ticket counts.
+- View tickets assigned to individual agents.
+- Retrieve the authenticated agent's own profile.
 
-### SLA Management
-- Automatic SLA deadline calculation
-- Scheduled SLA monitoring
-- Breached ticket identification
-- SLA status tracking
+### 4. SLA Management
+- Automatic SLA deadline calculation.
+- Scheduled SLA monitoring.
+- Breached ticket identification.
+- SLA status tracking.
 
-### Reports & Analytics
-- Ticket status distribution
-- Priority distribution
-- Department workload
-- Resolution performance
+| Priority | SLA Target |
+|---|---:|
+| Critical | 2 Hours |
+| High | 8 Hours |
+| Medium | 24 Hours |
+| Low | 48 Hours |
 
-### Additional Features
-- Help Center
-- Application Settings
-- REST API integration
-- Global exception handling
-- Input validation
+### 5. Authentication & Security
+- JWT-based authentication.
+- Secure password storage using BCrypt.
+- Role-based authorization.
+- ADMIN and AGENT roles.
+- Protected REST API endpoints.
+- Agent access restricted to their own profile and assigned tickets.
+- Stateless Spring Security configuration.
+- CORS configuration for frontend-backend communication.
+
+### 6. Role-Based Access
+
+**ADMIN**
+- Access the complete dashboard.
+- Manage all support tickets.
+- Create, edit and delete tickets.
+- Assign tickets to agents.
+- Manage agent accounts.
+- Access reports and analytics.
+- View ticket history.
+
+**AGENT**
+- Access a personal dashboard.
+- View assigned tickets.
+- Update the status of assigned tickets.
+- View assigned ticket details and history.
+- Access only their own agent profile.
+- Cannot access administrator-only management features.
+
+### 7. Additional Features
+- Help Center.
+- Application Settings.
+- Global exception handling.
+- Input validation.
+- REST API integration.
+- Soft deletion and ticket history tracking.
+
+---
 
 ## Technology Stack
 
@@ -58,6 +103,8 @@ This application helps IT support teams manage support tickets, assign agents, m
 - Spring Boot
 - Spring Data JPA
 - Hibernate
+- Spring Security
+- JWT
 - MySQL
 - Maven
 - REST APIs
@@ -73,12 +120,28 @@ This application helps IT support teams manage support tickets, assign agents, m
 - Recharts
 - Lucide React
 
-### Tools
+### Tools & Deployment
 - IntelliJ IDEA
 - Postman
 - MySQL Workbench
 - Git
 - GitHub
+- Railway
+- Vercel
+
+---
+
+## Project Architecture
+
+The application uses a three-tier deployment architecture:
+
+1. **Frontend:** React application deployed on Vercel.
+2. **Backend:** Spring Boot REST API deployed on Railway.
+3. **Database:** MySQL hosted on Railway.
+
+The React frontend communicates with the Spring Boot backend through REST APIs. Protected requests use JWT Bearer authentication.
+
+---
 
 ## Project Structure
 
@@ -88,6 +151,7 @@ ticket-management-system/
 ├── frontend/
 │   ├── public/
 │   └── src/
+│       ├── assets/
 │       ├── components/
 │       ├── pages/
 │       ├── services/
@@ -117,16 +181,19 @@ ticket-management-system/
 └── README.md
 ```
 
+---
+
 ## Installation and Setup
 
 ### Prerequisites
 
 Make sure you have installed:
 
-- Java JDK compatible with the version configured in pom.xml
-- MySQL Server
-- Node.js and npm
-- Git
+- Java JDK compatible with the version configured in `pom.xml`.
+- MySQL Server.
+- Node.js and npm.
+- Git.
+- IntelliJ IDEA or another suitable IDE.
 
 ### 1. Clone the Repository
 
@@ -150,21 +217,22 @@ CREATE DATABASE ticket_management;
 
 ### 3. Configure Backend Environment Variables
 
-The backend uses environment variables for database configuration.
-
-Set the following variables in your IntelliJ Run Configuration:
+Configure the following variables in your IntelliJ Run Configuration:
 
 ```text
 DB_URL=jdbc:mysql://localhost:3306/ticket_management
 DB_USERNAME=root
 DB_PASSWORD=your_mysql_password
+APP_JWT_SECRET=your_secure_jwt_secret
 ```
 
-Do not commit actual database passwords or credentials to GitHub.
+Use the property names expected by your `application.properties`.
+
+Do not commit actual database passwords, JWT secrets or other credentials to GitHub.
 
 ### 4. Run the Spring Boot Backend
 
-Open the project in IntelliJ IDEA.
+Open the main project in IntelliJ IDEA.
 
 Run:
 
@@ -178,9 +246,9 @@ The backend starts at:
 http://localhost:8080
 ```
 
-### 5. Run the React Frontend
+### 5. Configure the React Frontend
 
-Open a separate terminal:
+Navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -192,117 +260,179 @@ Install dependencies:
 npm install
 ```
 
-Start the development server:
+Create a `.env.local` file inside the `frontend` directory:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080/api
+```
+
+Do not commit `.env.local` to GitHub.
+
+### 6. Run the React Frontend
+
+Start the Vite development server:
 
 ```bash
 npm run dev
 ```
 
-Open the application:
+Open:
 
 ```text
 http://localhost:5173
 ```
 
+---
+
 ## API Endpoints
+
+All protected endpoints require JWT Bearer authentication unless otherwise specified.
+
+### Authentication
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/api/auth/login` | Authenticate user | Public |
 
 ### Tickets
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/tickets | Get all active tickets |
-| GET | /api/tickets/{id} | Get ticket by ID |
-| POST | /api/tickets | Create ticket |
-| PUT | /api/tickets/{id} | Update ticket |
-| DELETE | /api/tickets/{id} | Soft delete ticket |
-| PUT | /api/tickets/{id}/status | Update ticket status |
-| PUT | /api/tickets/{ticketId}/assign/{agentId} | Assign agent |
-| GET | /api/tickets/{ticketId}/history | Get ticket history |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/api/tickets` | Get all active tickets | ADMIN |
+| GET | `/api/tickets/{id}` | Get ticket by ID | ADMIN / Assigned AGENT |
+| POST | `/api/tickets` | Create ticket | ADMIN |
+| PUT | `/api/tickets/{id}` | Update ticket | ADMIN |
+| DELETE | `/api/tickets/{id}` | Soft delete ticket | ADMIN |
+| PUT | `/api/tickets/{id}/status` | Update ticket status | ADMIN / Assigned AGENT |
+| PUT | `/api/tickets/{ticketId}/assign/{agentId}` | Assign agent | ADMIN |
+| GET | `/api/tickets/{id}/history` | Get ticket history | ADMIN / Assigned AGENT |
+| GET | `/api/tickets/agent/{agentId}` | Get agent's tickets | ADMIN / Own AGENT |
 
 ### Agents
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/agents | Get all agents |
-| GET | /api/agents/{id} | Get agent by ID |
-| POST | /api/agents | Create agent |
-| PUT | /api/agents/{id} | Update agent |
-| DELETE | /api/agents/{id} | Delete agent |
-| GET | /api/agents/{agentId}/tickets | Get assigned tickets |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/api/agents` | Get all agents | ADMIN |
+| GET | `/api/agents/me` | Get authenticated agent profile | AGENT |
+| GET | `/api/agents/{id}` | Get agent by ID | ADMIN / Own AGENT |
+| POST | `/api/agents` | Create agent | ADMIN |
+| PUT | `/api/agents/{id}` | Update agent | ADMIN |
+| DELETE | `/api/agents/{id}` | Delete agent | ADMIN |
+| GET | `/api/agents/{agentId}/tickets` | Get assigned tickets | ADMIN / Own AGENT |
 
-### Dashboard and Analytics
+### Dashboard & Analytics
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/tickets/dashboard | Dashboard statistics |
-| GET | /api/tickets/dashboard/priorities | Priority statistics |
-| GET | /api/tickets/dashboard/departments | Department statistics |
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/api/tickets/dashboard` | Dashboard statistics | ADMIN |
+| GET | `/api/tickets/dashboard/agents` | Agent ticket analytics | ADMIN |
+| GET | `/api/tickets/dashboard/priorities` | Priority statistics | ADMIN |
+| GET | `/api/tickets/dashboard/departments` | Department statistics | ADMIN |
 
-## SLA Policies
-
-| Priority | SLA Target |
-|---|---|
-| Critical | 2 Hours |
-| High | 8 Hours |
-| Medium | 24 Hours |
-| Low | 48 Hours |
-
-SLA status is monitored automatically through a scheduled backend task.
+---
 
 ## Database
 
-Database: MySQL
+**Database:** MySQL
 
-Main entities:
+### Main Entities
+- `Ticket`
+- `Agent`
+- `TicketHistory`
+- `AppUser`
 
-- Ticket
-- Agent
-- TicketHistory
+### Key Database Features
+- Relational mapping using JPA and Hibernate.
+- Agent-to-ticket assignment.
+- Ticket history tracking.
+- Soft deletion.
+- User authentication and role management.
+- SLA timestamp and status tracking.
 
-Hibernate is configured to update the database schema automatically.
+Hibernate is configured to manage database schema changes according to the application's JPA configuration.
 
-## Application UI
+---
 
+## Production Deployment
 
+The application is deployed using Vercel and Railway.
+
+### Frontend — Vercel
+
+[Open Live HelpDesk Application](https://it-helpdesk-ticket-management-system-d1al-6bdcyjniw.vercel.app/)
+
+### Backend — Railway
+
+[Open Backend Service](https://it-helpdesk-ticket-management-system-production.up.railway.app/)
+
+### Database — Railway
+
+Production MySQL database hosted through Railway.
+
+The production frontend communicates with the backend using the configured `VITE_API_BASE_URL` environment variable.
+
+---
 
 ## Application Screenshots
 
-### 1. Dashboard
-![Dashboard](docs/screenshots/Dashboard.png)
+Add screenshots of your deployed application in the following directory:
 
-### 2. Tickets Management
-![Tickets Management](docs/screenshots/Tickets.png)
+```text
+docs/screenshots/
+```
+
+Suggested screenshots:
+
+### 1. ADMIN Dashboard
+
+![ADMIN Dashboard](docs/screenshots/Dashboard.png)
+
+### 2. Ticket Management
+
+![Ticket Management](docs/screenshots/Tickets.png)
 
 ### 3. Agent Management
+
 ![Agent Management](docs/screenshots/Agents.png)
 
 ### 4. Reports & Analytics
+
 ![Reports & Analytics](docs/screenshots/Reports.png)
 
-### 5. Settings
-![Settings](docs/screenshots/Settings.png)
+### 5. AGENT Dashboard
 
+![AGENT Dashboard](docs/screenshots/Agent-Dashboard.png)
 
-The frontend uses a consistent color palette:
+### 6. Login Page
+
+![Login Page](docs/screenshots/Login.png)
+
+The frontend uses a consistent design palette:
 
 - Powder Blue
 - Soft Lavender
 - White
 - Warm Sunset Peach
 
+---
+
 ## Future Improvements
 
-- User authentication and role-based authorization
-- Improved responsive design
-- Advanced analytics and reporting
-- Production deployment
-- Automated testing
+- Automated unit and integration testing.
+- Advanced reporting and analytics.
+- Enhanced notification functionality.
+- Further responsive design improvements.
+- Additional monitoring and operational features.
+
+---
 
 ## Author
 
 **Abhinav Rana**
 
-GitHub: https://github.com/AbhinavRana05
+GitHub: [AbhinavRana05](https://github.com/AbhinavRana05)
+
+Project Repository: [IT Helpdesk Ticket Management System](https://github.com/AbhinavRana05/it-helpdesk-ticket-management-system)
 
 ---
 
