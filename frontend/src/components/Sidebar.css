@@ -1,13 +1,24 @@
 
 .sidebar {
     width: 250px;
+    min-width: 250px;
+    flex: 0 0 250px;
     min-height: 100vh;
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+
     background: #FFFFFF;
     border-right: 1px solid #B0E0E6;
     padding: 24px 16px;
+
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .sidebar-logo {
@@ -19,11 +30,13 @@
     font-size: 21px;
     font-weight: 700;
     color: #29434A;
+    white-space: nowrap;
 }
 
 .logo-icon {
     width: 38px;
     height: 38px;
+    min-width: 38px;
     border-radius: 11px;
     background: #B0E0E6;
     color: #29434A;
@@ -63,6 +76,11 @@
     font-size: 14px;
     font-weight: 500;
     transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-item svg {
+    flex-shrink: 0;
 }
 
 .nav-item:hover {
@@ -91,11 +109,13 @@
     padding: 18px 5px 0;
     margin-top: 15px;
     border-top: 1px solid #B0E0E6;
+    min-width: 0;
 }
 
 .profile-avatar {
     width: 38px;
     height: 38px;
+    min-width: 38px;
     border-radius: 50%;
     background: #E6E6FA;
     color: #29434A;
@@ -110,10 +130,55 @@
     font-size: 13px;
     font-weight: 600;
     color: #29434A;
+    overflow-wrap: anywhere;
 }
 
 .profile-role {
     font-size: 11px;
     color: #567078;
     margin-top: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        flex-basis: 220px;
+        padding: 22px 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+        flex-basis: 70px;
+        padding: 18px 7px;
+    }
+
+    .sidebar-logo {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 32px;
+    }
+
+    .sidebar-logo > span,
+    .sidebar-heading,
+    .nav-item > span,
+    .sidebar-profile > div:not(.profile-avatar) {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 12px 8px;
+        gap: 0;
+    }
+
+    .sidebar-profile {
+        justify-content: center;
+        padding: 15px 0 0;
+    }
 }
