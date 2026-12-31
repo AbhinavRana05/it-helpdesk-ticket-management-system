@@ -298,19 +298,33 @@ All protected endpoints require JWT Bearer authentication unless otherwise speci
 |---|---|---|---|
 | POST | `/api/auth/login` | Authenticate user | Public |
 
-### Tickets
+
+### Tickets API
 
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
+| POST | `/api/tickets` | Create a ticket | ADMIN |
 | GET | `/api/tickets` | Get all active tickets | ADMIN |
 | GET | `/api/tickets/{id}` | Get ticket by ID | ADMIN / Assigned AGENT |
-| POST | `/api/tickets` | Create ticket | ADMIN |
-| PUT | `/api/tickets/{id}` | Update ticket | ADMIN |
+| PUT | `/api/tickets/{id}` | Update ticket details | ADMIN |
 | DELETE | `/api/tickets/{id}` | Soft delete ticket | ADMIN |
+| PUT | `/api/tickets/{id}/assign/{agentId}` | Assign ticket to agent | ADMIN |
 | PUT | `/api/tickets/{id}/status` | Update ticket status | ADMIN / Assigned AGENT |
-| PUT | `/api/tickets/{ticketId}/assign/{agentId}` | Assign agent | ADMIN |
-| GET | `/api/tickets/{id}/history` | Get ticket history | ADMIN / Assigned AGENT |
-| GET | `/api/tickets/agent/{agentId}` | Get agent's tickets | ADMIN / Own AGENT |
+| GET | `/api/tickets/status/{status}` | Filter tickets by status | ADMIN |
+| GET | `/api/tickets/priority/{priority}` | Filter tickets by priority | ADMIN |
+| GET | `/api/tickets/search?title={title}` | Search tickets by title | ADMIN |
+| GET | `/api/tickets/filter` | Filter tickets by title, status and priority | ADMIN |
+| GET | `/api/tickets/page` | Get paginated tickets | ADMIN |
+| GET | `/api/tickets/agent/{agentId}` | Get tickets by agent ID | ADMIN / Own AGENT |
+| GET | `/api/tickets/sla/breached` | Get breached tickets | ADMIN |
+| GET | `/api/tickets/{id}/sla-status` | Get individual ticket SLA status | ADMIN / Assigned AGENT |
+| GET | `/api/tickets/sla-status/{slaStatus}` | Filter tickets by SLA status | ADMIN |
+| GET | `/api/tickets/dashboard` | Dashboard statistics | ADMIN |
+| GET | `/api/tickets/dashboard/agents` | Agent ticket analytics | ADMIN |
+| GET | `/api/tickets/dashboard/priorities` | Priority analytics | ADMIN |
+| GET | `/api/tickets/dashboard/departments` | Department analytics | ADMIN |
+| GET | `/api/tickets/{id}/history` | Get ticket activity history | ADMIN / Assigned AGENT |
+
 
 ### Agents
 
