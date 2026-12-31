@@ -45,10 +45,14 @@ The application helps IT support teams manage support tickets, assign agents, mo
 - Retrieve the authenticated agent's own profile.
 
 ### 4. SLA Management
-- Automatic SLA deadline calculation.
+- Automatic SLA deadline calculation based on ticket priority.
 - Scheduled SLA monitoring.
-- Breached ticket identification.
+- SLA breach identification.
 - SLA status tracking.
+- Configurable scheduler execution interval of 60 seconds.
+- Scheduler can be enabled or disabled using the `APP_SLA_SCHEDULER_ENABLED` environment variable.
+
+**Production Note:** The SLA scheduler is currently disabled in the production environment.
 
 | Priority | SLA Target |
 |---|---:|
@@ -313,7 +317,7 @@ All protected endpoints require JWT Bearer authentication unless otherwise speci
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
 | GET | `/api/agents` | Get all agents | ADMIN |
-| GET | `/api/agents/me` | Get authenticated agent profile | AGENT |
+| GET | `/api/agents/{agentId}/tickets` | Get assigned tickets | AGENT |
 | GET | `/api/agents/{id}` | Get agent by ID | ADMIN / Own AGENT |
 | POST | `/api/agents` | Create agent | ADMIN |
 | PUT | `/api/agents/{id}` | Update agent | ADMIN |
